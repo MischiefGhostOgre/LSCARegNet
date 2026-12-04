@@ -1,7 +1,7 @@
 # LSCARegNet
 
 
-## 基本施工完毕，已公布数据集下载链接，刊登补充剩余代码。。。
+## 基本施工完毕，已公布数据集下载链接，已刊登。
 
 有任何关于配准的问题，请私信我（B站账号：暑假作业多了）或者知乎（知乎账号：妹儿真红）或者配准萌新群滴我（QQ一群：869211738；二群：929134506）。
 后期会上传所有代码，包括数据集预处理代码和处理好的数据集。
@@ -16,16 +16,31 @@ https://github.com/MischiefGhostOgre/LungRegistrationFromZero
 https://www.bilibili.com/read/cv44002523/?jump_opus=1
 ```
 
+
+训练（Train），您要把项目的数据集地址替换为正确的位置，脑部训练没啥好说的。肺部训练，case_id_test1和case_id_test2表示测试的案例，而case_id_val表示验证的案例。特别的，case_id_val这里的0代表Case10。
+```
+python train_brain.py --model_name ours --gpu_id 0 --aug
+python train_lung.py --model_name ours --gpu_id 0 --case_id_test1 7 --case_id_test2 8 --case_id_val 0 --aug
+```
+验证（Validation），注意，训练的时候会将每一个pt文件均保存，所以，您需要一边训练，一边验证，把多余的权重文件删掉。而且你要指定正确的测试数据的位置。
+```
+python val_brain.py --model_name ours --gpu_id 1
+python val_lung.py --model_name ours --case_id_val 0 --gpu_id 1
+```
+测试（Test）,指定您在验证集上发挥最佳模型权重来测试。
+```
+python test_brain.py --load_model /xxx/xxx/best.pt
+python test_lung.py --load_model /xxx/xxx/best.pt --case_id 7
+```
+
+
+
 参考引用
 ```
-[1] 郭逸凡,蒋婷,彭宽宽等.LSCA-RegNet:基于线性局部窗口交叉注意力机制的可变形图像配准网络[J].四川师范大学学报（自然科学版）,2027,?(?):?-?.
-
-或暂时这个
-
-[2] 郭逸凡,蒋婷,彭宽宽等.LSCA-RegNet:基于线性局部窗口交叉注意力机制的可变形图像配准网络[EB/OL]. (2025-05-06)[2025-12-11] https://github.com/MischiefGhostOgre/LSCARegNet.
+[1] 郭逸凡,蒋婷,彭宽宽,等.LSCA-RegNet：基于线性局部窗口交叉注意力机制的可变形图像配准网络[J/OL].四川师范大学学报(自然科学版),2027,50(1):83-94.
 ```
 ## 已处理好数据集下载，后续根据反馈，考虑公开训练好的模型权重文件。
-处理好数据集（DirLab），脑部数据集到处都是，我也是用其他人的，就不贴了。经询问编辑，论文在2026-11月末见刊，到时发行剩余代码。
+处理好数据集（DirLab），脑部数据集到处都是，我也是用其他人的，就不贴了。
 ```
 https://pan.quark.cn/s/00ea7aab04de?pwd=1iYT
 ```
@@ -109,4 +124,6 @@ Ours       | 1.60(1.25)	|	1.65(1.34) | 0.20
 
 所有案例对应的可视化3D图（实际上，由于这个工作距离现在太过于久远了，我已经忘了这是哪个时期可视化的。是否是当时训练模型的结果。不过看样子基本上算。）
 
-
+## 致谢
+本工作建立在VoxelMorph、ModeT、FLatten Transformer、TransMorph、KeyMorph等基础上。
+感谢他们的工作、代码和论文对我们的帮助。
