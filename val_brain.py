@@ -5,7 +5,7 @@ import argparse
 import numpy as np
 import torch
 
-from lcamorph.lcamorph import SpatialTransformer
+from lscaregnet.lscaregnet import SpatialTransformer
 from dataset import load_vol
 from utils import dice, jacobian_determinant
 
