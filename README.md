@@ -14,6 +14,7 @@ https://github.com/MischiefGhostOgre/LungRegistrationFromZero
 
 ```
 https://www.bilibili.com/read/cv44002523/?jump_opus=1
+https://zhuanlan.zhihu.com/p/1957527416147796432
 ```
 
 
