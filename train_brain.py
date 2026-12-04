@@ -64,8 +64,11 @@ def train():
             fixed = fixed[None, None, ...].float()
 
             if aug:
-                pass
-                # 等待审稿结果上传
+                max_random_params = (0.20, 0.02, 3.1416 / 18, 0.20)
+                moving = random_affine_augment(moving, max_random_params=max_random_params, scale_params=1,
+                                               return_affine_matrix=False, )
+                fixed = random_affine_augment(fixed, max_random_params=max_random_params, scale_params=1,
+                                              return_affine_matrix=False, )
 
             model_in = torch.cat((moving, fixed), dim=1)
             warped, flow = model(model_in)
