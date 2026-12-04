@@ -11,7 +11,7 @@ import numpy as np
 import torch.nn.functional as F
 
 import losses
-from dataset import data_generator_lung, load_vol
+from dataset import data_generator_lung, load_vol, random_affine_augment
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--model_name", type=str, default="ours")
@@ -87,9 +87,13 @@ def train():
 
             moving = moving[None, None, ...].float()
             fixed = fixed[None, None, ...].float()
-            max_random_params = (0.2, 0.05, 3.1416 / 18, 0.2)
+            
             if aug:
-                pass
+                max_random_params = (0.2, 0.05, 3.1416 / 18, 0.2)
+                moving = random_affine_augment(moving, max_random_params=max_random_params, scale_params=1,
+                                               return_affine_matrix=False, )
+                fixed = random_affine_augment(fixed, max_random_params=max_random_params, scale_params=1,
+                                              return_affine_matrix=False, )
 
             model_in = torch.cat((moving, fixed), dim=1)
             warped, flow = model(model_in)
