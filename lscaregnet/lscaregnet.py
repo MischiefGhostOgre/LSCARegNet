@@ -350,7 +350,7 @@ class WindowAttention(nn.Module):
         return x + v
 
 
-class SwinTransformerBlock(nn.Module):
+class LSCATransformerBlock(nn.Module):
     r""" Swin Transformer Block.
     Args:
         dim (int): Number of input channels.
@@ -550,7 +550,7 @@ class BasicLayer(nn.Module):
         self.pat_merg_rf = pat_merg_rf
         # build blocks
         self.blocks = nn.ModuleList([
-            SwinTransformerBlock(
+            LSCATransformerBlock(
                 dim=dim,
                 num_heads=num_heads,
                 window_size=window_size,
@@ -717,8 +717,8 @@ class SinPositionalEncoding3D(nn.Module):
         return emb.permute(0, 4, 1, 2, 3)
 
 
-class SwinTransformer(nn.Module):
-    r""" Swin Transformer
+class LSCATransformer(nn.Module):
+    r""" Copy from Swin Transformer
         A PyTorch impl of : `Swin Transformer: Hierarchical Vision Transformer using Shifted Windows`  -
           https://arxiv.org/pdf/2103.14030
     Args:
@@ -898,7 +898,7 @@ class SwinTransformer(nn.Module):
 
     def train(self, mode=True):
         """Convert the model into training mode while keep layers freezed."""
-        super(SwinTransformer, self).train(mode)
+        super(LSCATransformer, self).train(mode)
         self._freeze_stages()
 
 
@@ -944,7 +944,7 @@ class LSCARegNet(nn.Module):
         self.cdb1 = ConvBlock(head_dim * num_heads[0] + num_heads[0] * 4, num_heads[0], )
         self.reg1 = RegistrationHead(num_heads[0], 3)
 
-        self.mdt4 = SwinTransformer(in_chans=head_dim * num_heads[3],
+        self.mdt4 = LSCATransformer(in_chans=head_dim * num_heads[3],
                                     embed_dim=head_dim * num_heads[3],
                                     depths=(1,),
                                     num_heads=(num_heads[3],),
@@ -961,7 +961,7 @@ class LSCARegNet(nn.Module):
                                     out_indices=(0,),
                                     pat_merg_rf=4, )
 
-        self.mdt3 = SwinTransformer(in_chans=head_dim * num_heads[2],
+        self.mdt3 = LSCATransformer(in_chans=head_dim * num_heads[2],
                                     embed_dim=head_dim * num_heads[2],
                                     depths=(1,),
                                     num_heads=(num_heads[2],),
@@ -978,7 +978,7 @@ class LSCARegNet(nn.Module):
                                     out_indices=(0,),
                                     pat_merg_rf=4, )
 
-        self.mdt2 = SwinTransformer(in_chans=head_dim * num_heads[1],
+        self.mdt2 = LSCATransformer(in_chans=head_dim * num_heads[1],
                                     embed_dim=head_dim * num_heads[1],
                                     depths=(1,),
                                     num_heads=(num_heads[1],),
@@ -995,7 +995,7 @@ class LSCARegNet(nn.Module):
                                     out_indices=(0,),
                                     pat_merg_rf=4, )
 
-        self.mdt1 = SwinTransformer(in_chans=head_dim * num_heads[0],
+        self.mdt1 = LSCATransformer(in_chans=head_dim * num_heads[0],
                                     embed_dim=head_dim * num_heads[0],
                                     depths=(1,),
                                     num_heads=(num_heads[0],),
