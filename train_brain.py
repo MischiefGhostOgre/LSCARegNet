@@ -19,7 +19,7 @@ parser.add_argument("--train_data", type=str, default="/public/home/gyf/registra
 parser.add_argument("--max_epoches", type=int, default=500)
 parser.add_argument("--base_lr", type=float, default=0.0001)
 parser.add_argument("--gpu_id", type=str, default="0")
-parser.add_argument("--aug", type=bool, default=True)
+parser.add_argument("--aug", type=bool, default=False)
 
 args = parser.parse_args()
 model_name = args.model_name
