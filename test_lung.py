@@ -87,10 +87,10 @@ def test():
         #######################################
         #######################################
         #######################################
-        mov_img = nib.load(fix_name).get_fdata()
-        fix_img = nib.load(mov_name).get_fdata()
-        moving_image_landmarks = np.loadtxt(fix_p_name)
-        fixed_image_landmarks = np.loadtxt(mov_p_name)
+        mov_img = nib.load(fix_name).get_fdata()        # 这里将各自两个文件名交换，后续代码就不变了 
+        fix_img = nib.load(mov_name).get_fdata()        # 这里将各自两个文件名交换，后续代码就不变了 
+        moving_image_landmarks = np.loadtxt(fix_p_name) # 这里将各自两个文件名交换，后续代码就不变了 
+        fixed_image_landmarks = np.loadtxt(mov_p_name)  # 这里将各自两个文件名交换，后续代码就不变了 
         init_tre_list = []
         before_distance = fixed_image_landmarks - moving_image_landmarks
         for ii in range(len(before_distance)):
