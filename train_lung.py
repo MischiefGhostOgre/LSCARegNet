@@ -22,7 +22,7 @@ parser.add_argument("--gpu_id", type=str, default="0")
 parser.add_argument("--case_id_test1", type=str, default="8")
 parser.add_argument("--case_id_test2", type=str, default="9")
 parser.add_argument("--case_id_val", type=str, default="1")
-parser.add_argument("--aug", type=bool, default=False)
+parser.add_argument("--aug", action='store_true', default=False)
 
 args = parser.parse_args()
 model_name = args.model_name
